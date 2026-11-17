@@ -8646,6 +8646,18 @@ html{scrollbar-color:#cfae80 transparent}
   min-height: 30px !important;
   transition: transform 0.14s ease, background 0.14s ease !important;
 }
+#rdWrap.theme-book .fb-toc-row.fb-bm-toc-card .fb-toc-dots {
+  display: none !important;
+}
+#rdWrap.theme-book .fb-toc-row.fb-bm-toc-card .fb-toc-p {
+  margin-left: auto !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: #0284c7 !important;
+}
+#rdWrap.theme-book .fb-toc-row.fb-bm-toc-card .fb-toc-p[data-p]::after {
+  content: "p. " attr(data-p) !important;
+}
 #rdWrap.theme-book .fb-toc-row.fb-bm-toc-card[data-bm-idx="0"] { border-left-color: #2563eb !important; }
 #rdWrap.theme-book .fb-toc-row.fb-bm-toc-card[data-bm-idx="1"] { border-left-color: #059669 !important; }
 #rdWrap.theme-book .fb-toc-row.fb-bm-toc-card[data-bm-idx="2"] { border-left-color: #d97706 !important; }
@@ -9879,7 +9891,7 @@ const STUDENT_NAME   = "Joshin";
 // always possible to confirm which build is actually live, rather than
 // guessing from behavior. This exact confusion (comparing a live file
 // against what was actually just fixed) has come up multiple times.
-const APP_VERSION = "2026.11.05-2";
+const APP_VERSION = "2026.11.17-1";
 function isCombinedParagraph(q){
   return !!(q && q.answer && (q.termA || q.termB) && (q.answerA || q.answerB));
 }
@@ -11572,7 +11584,7 @@ function renderScholarLesson(lesson){
     // page 1: the title and clean Contents bookmarks for every heading in this lesson
     const tocRows = _rdHeadingMeta.map((h, idx) => {
       const full = h.total && h.done === h.total;
-      return `<button type="button" class="fb-toc-row fb-bm-toc-card" data-bm-idx="${idx % 6}" onclick="rdJumpHeading('${h.id}')"><span class="fb-toc-i">${h.icon}</span><span class="fb-toc-l">${pbEsc(h.label)}</span>${h.total ? `<span class="fb-toc-n${full ? " full" : ""}">${full ? "🏆" : (h.done + "/" + h.total)}</span>` : ""}<span class="fb-toc-dots"></span><span class="fb-toc-p" data-sec-p="${h.id}" aria-label="page"></span></button>`;
+      return `<button type="button" class="fb-toc-row fb-bm-toc-card" data-bm-idx="${idx % 6}" onclick="rdJumpHeading('${h.id}')"><span class="fb-toc-i">${h.icon}</span><span class="fb-toc-l">${pbEsc(h.label)}</span>${h.total ? `<span class="fb-toc-n${full ? " full" : ""}">${full ? "🏆" : (h.done + "/" + h.total)}</span>` : ""}<span class="fb-toc-p" data-sec-p="${h.id}" aria-label="page"></span></button>`;
     }).join("");
     const fbCoverHTML = `<div class="fb-cover-page">${fbTitleHTML}<div class="fb-toc"><div class="fb-toc-h">📑 Contents</div><div class="fb-bm-toc-grid">${tocRows}</div></div></div>`;
     const isSingle = rdIsSinglePage();
