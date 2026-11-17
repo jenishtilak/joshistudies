@@ -8624,6 +8624,93 @@ html{scrollbar-color:#cfae80 transparent}
   color: #fde68a !important;
 }
 
+/* Practice games cards inside Page 1 Contents (.fb-cover-games) */
+.fb-cover-games {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 10px 0 12px;
+  break-inside: avoid;
+}
+@media (max-width: 480px) {
+  .fb-cover-games {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+.fb-cgame-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  color: #fff !important;
+  min-height: 42px;
+  box-sizing: border-box;
+}
+.fb-cgame-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.fb-cgame-btn:active {
+  transform: translateY(1px);
+}
+.fb-cgame-linker {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb) !important;
+  box-shadow: 0 2px 5px rgba(29, 78, 216, 0.22);
+}
+.fb-cgame-revise {
+  background: linear-gradient(135deg, #b91c1c, #ea580c) !important;
+  box-shadow: 0 2px 5px rgba(185, 28, 28, 0.22);
+}
+.fb-cgame-icon {
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.fb-cgame-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.fb-cgame-title {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #fff !important;
+}
+.fb-cgame-sub {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.9;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+.fb-cgame-play {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #fff !important;
+}
+
 /* Clean Bookmark-style cards inside Page 1 Contents (.fb-bm-toc-grid) */
 .fb-bm-toc-grid {
   display: flex;
@@ -9891,7 +9978,7 @@ const STUDENT_NAME   = "Joshin";
 // always possible to confirm which build is actually live, rather than
 // guessing from behavior. This exact confusion (comparing a live file
 // against what was actually just fixed) has come up multiple times.
-const APP_VERSION = "2026.11.17-1";
+const APP_VERSION = "2026.11.17-2";
 function isCombinedParagraph(q){
   return !!(q && q.answer && (q.termA || q.termB) && (q.answerA || q.answerB));
 }
@@ -11586,13 +11673,30 @@ function renderScholarLesson(lesson){
       const full = h.total && h.done === h.total;
       return `<button type="button" class="fb-toc-row fb-bm-toc-card" data-bm-idx="${idx % 6}" onclick="rdJumpHeading('${h.id}')"><span class="fb-toc-i">${h.icon}</span><span class="fb-toc-l">${pbEsc(h.label)}</span>${h.total ? `<span class="fb-toc-n${full ? " full" : ""}">${full ? "🏆" : (h.done + "/" + h.total)}</span>` : ""}<span class="fb-toc-p" data-sec-p="${h.id}" aria-label="page"></span></button>`;
     }).join("");
-    const fbCoverHTML = `<div class="fb-cover-page">${fbTitleHTML}<div class="fb-toc"><div class="fb-toc-h">📑 Contents</div><div class="fb-bm-toc-grid">${tocRows}</div></div></div>`;
+    const fbCoverGamesHTML = `
+      <div class="fb-cover-games">
+        <button type="button" class="fb-cgame-btn fb-cgame-linker" onclick="pbStartLessonFlashSprint('${LID}')" aria-label="Game: Question Linker">
+          <span class="fb-cgame-icon">⚡</span>
+          <span class="fb-cgame-text">
+            <span class="fb-cgame-title">Question Linker</span>
+            <span class="fb-cgame-sub">Match questions to answers</span>
+          </span>
+          <span class="fb-cgame-play">Play ▶</span>
+        </button>
+        <button type="button" class="fb-cgame-btn fb-cgame-revise" onclick="pbOpenLessonShooterSetup('${LID}')" aria-label="Game: Revise Lesson">
+          <span class="fb-cgame-icon">🐉</span>
+          <span class="fb-cgame-text">
+            <span class="fb-cgame-title">Revise Lesson</span>
+            <span class="fb-cgame-sub">Recall test on all questions</span>
+          </span>
+          <span class="fb-cgame-play">Play ▶</span>
+        </button>
+      </div>`;
+    const fbCoverHTML = `<div class="fb-cover-page">${fbTitleHTML}${fbCoverGamesHTML}<div class="fb-toc"><div class="fb-toc-h">📑 Contents</div><div class="fb-bm-toc-grid">${tocRows}</div></div></div>`;
     const isSingle = rdIsSinglePage();
-    // the dock keeps the two games; ◀ ▶ turn the pages (see fbStep)
+    // the dock keeps the floating page navigation; ◀ ▶ turn the pages (see fbStep)
     html += `<div class="rd-dock">
-      <button type="button" class="rd-dock-game rd-dock-linker" onclick="pbStartLessonFlashSprint('${LID}')" aria-label="Game: Question Linker"><i>⚡</i><span class="rd-dl">Question Linker</span><span class="rd-ds">Linker</span></button>
       <div class="rd-float-nav" id="rdFloatNav"><button type="button" onclick="fbStep(-1)" aria-label="Previous page">◀</button><button type="button" class="rd-fn" id="rdFloatN" onclick="rdJumpHeading('__cover')" title="Back to the first page: what is in this lesson" aria-label="Page — tap for the first page">1 / 1</button><button type="button" onclick="fbStep(1)" aria-label="Next page">▶</button><button type="button" class="rd-fn rd-dock-spread-btn" id="rdDockSpreadBtn" onclick="rdToggleSinglePage()" title="${isSingle ? "Switch to Two-Page Notebook" : "Switch to Single-Page Notepad"}">${isSingle ? "📖 Notebook" : "📝 Notepad"}</button></div>
-      <button type="button" class="rd-dock-game rd-dock-revise" onclick="pbOpenLessonShooterSetup('${LID}')" aria-label="Game: Revise Lesson"><i>🐉</i><span class="rd-dl">Revise Lesson</span><span class="rd-ds">Revise</span></button>
     </div>
     <div class="rd-book-top-bar" id="rdBookTopBar">
       <button type="button" class="rd-contents-bm-btn" onclick="rdOpenContentsBookmarkModal()" title="Open Contents Bookmark">
@@ -11622,10 +11726,8 @@ function renderScholarLesson(lesson){
     <div class="fb-scrub"><input type="range" id="fbRange" min="1" max="1" value="1" step="1" oninput="fbScrub(this.value)" aria-label="Go to page"><span id="fbRangeN">1 / 1</span></div>`;
   } else {
   html += `<div class="rd-dock${N > 1 ? "" : " rd-dock-nopages"}">
-      <button type="button" class="rd-dock-game rd-dock-linker" onclick="pbStartLessonFlashSprint('${LID}')" aria-label="Game: Question Linker"><i>⚡</i><span class="rd-dl">Question Linker</span><span class="rd-ds">Linker</span></button>
       ${N > 1 ? `<div class="rd-float-nav" id="rdFloatNav"><button type="button" onclick="rdGoPage(rdCurPage()-1)" aria-label="Previous page">◀</button><span id="rdFloatN">${cur + 1} / ${N}</span><button type="button" onclick="rdGoPage(rdCurPage()+1)" aria-label="Next page">▶</button></div>` : ""}
-      <button type="button" class="rd-dock-game rd-dock-revise" onclick="pbOpenLessonShooterSetup('${LID}')" aria-label="Game: Revise Lesson"><i>🐉</i><span class="rd-dl">Revise Lesson</span><span class="rd-ds">Revise</span></button>
-    </div>`;;
+    </div>`;
   html += `<div class="rd-book-top-bar" id="rdBookTopBar">
       <button type="button" class="rd-contents-bm-btn" onclick="rdOpenContentsBookmarkModal()" title="Open Contents Bookmark">
         <span class="rd-cbm-icon">🔖</span>
@@ -12267,6 +12369,22 @@ function rdOpenContentsBookmarkModal(){
             <span class="rd-pk-sub">Jump back to Page 1</span>
           </span>
           <span class="rd-pk-pg">p. 1</span>
+        </button>
+        <button type="button" class="rd-pk-row rd-pk-bm-row" onclick="rdClosePickerModal(); pbStartLessonFlashSprint('${pbEsc(L.id)}')">
+          <span class="rd-pk-icon">⚡</span>
+          <span class="rd-pk-main">
+            <span class="rd-pk-title">Question Linker</span>
+            <span class="rd-pk-sub">Match questions to answers</span>
+          </span>
+          <span class="rd-pk-pg" style="color:#2563eb;font-weight:900">Play ▶</span>
+        </button>
+        <button type="button" class="rd-pk-row rd-pk-bm-row" onclick="rdClosePickerModal(); pbOpenLessonShooterSetup('${pbEsc(L.id)}')">
+          <span class="rd-pk-icon">🐉</span>
+          <span class="rd-pk-main">
+            <span class="rd-pk-title">Revise Lesson</span>
+            <span class="rd-pk-sub">Test recall on all questions</span>
+          </span>
+          <span class="rd-pk-pg" style="color:#ea580c;font-weight:900">Play ▶</span>
         </button>
         ${rowsHTML}
       </div>
