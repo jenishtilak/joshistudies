@@ -2706,10 +2706,7 @@
 }
 
 
-/* ── Single Contents Bookmark + Page-level Listen / Speak / Quest Bar & Picker Modal ── */
-#rdBook .rd-qa-set {
-  display: none !important;
-}
+/* ── Single Contents Bookmark & Picker Modal ── */
 .rd-book-top-bar {
   display: flex;
   align-items: center;
@@ -10001,7 +9998,7 @@ const STUDENT_NAME   = "Joshin";
 // always possible to confirm which build is actually live, rather than
 // guessing from behavior. This exact confusion (comparing a live file
 // against what was actually just fixed) has come up multiple times.
-const APP_VERSION = "2026.11.23-3";
+const APP_VERSION = "2026.11.23-4";
 function isCombinedParagraph(q){
   return !!(q && q.answer && (q.termA || q.termB) && (q.answerA || q.answerB));
 }
@@ -11740,12 +11737,6 @@ function renderScholarLesson(lesson){
         <span class="rd-cbm-icon">🔖</span>
         <span>Contents</span>
       </button>
-      <div class="rd-page-learn-bar" role="group" aria-label="Learn a question from this page">
-        <button type="button" class="rd-top-act-btn rd-listen" id="rdTopListenBtn" onclick="rdOpenPageActionPicker('listen', this)" title="Choose a question on this page to listen to"><i aria-hidden="true">🔊</i><b>Listen</b></button>
-        <button type="button" class="rd-top-act-btn rd-qa-speak" onclick="rdOpenPageActionPicker('speak', this)" title="Choose a question on this page to speak"><i aria-hidden="true">🗣️</i><b>Speak</b></button>
-        <button type="button" class="rd-top-act-btn rd-qa-viva" onclick="rdOpenPageActionPicker('viva', this)" title="AI Teacher asks you questions from this page aloud and grades your spoken answer"><i aria-hidden="true">🎙️</i><b>Viva</b></button>
-        <button type="button" class="rd-top-act-btn rd-qa-play" onclick="rdOpenPageActionPicker('quest', this)" title="Choose a question on this page for Quest"><i aria-hidden="true">⚔️</i><b>Quest</b></button>
-      </div>
     </div>
     <div class="fb-stage" id="fbStage">
       <button type="button" class="fb-side" id="fbPrev" onclick="fbStep(-1)" aria-label="Previous page">‹</button>
@@ -11770,12 +11761,6 @@ function renderScholarLesson(lesson){
         <span class="rd-cbm-icon">🔖</span>
         <span>Contents</span>
       </button>
-      <div class="rd-page-learn-bar" role="group" aria-label="Learn a question from this page">
-        <button type="button" class="rd-top-act-btn rd-listen" id="rdTopListenBtn" onclick="rdOpenPageActionPicker('listen', this)" title="Choose a question on this page to listen to"><i aria-hidden="true">🔊</i><b>Listen</b></button>
-        <button type="button" class="rd-top-act-btn rd-qa-speak" onclick="rdOpenPageActionPicker('speak', this)" title="Choose a question on this page to speak"><i aria-hidden="true">🗣️</i><b>Speak</b></button>
-        <button type="button" class="rd-top-act-btn rd-qa-viva" onclick="rdOpenPageActionPicker('viva', this)" title="AI Teacher asks you questions from this page aloud and grades your spoken answer"><i aria-hidden="true">🎙️</i><b>Viva</b></button>
-        <button type="button" class="rd-top-act-btn rd-qa-play" onclick="rdOpenPageActionPicker('quest', this)" title="Choose a question on this page for Quest"><i aria-hidden="true">⚔️</i><b>Quest</b></button>
-      </div>
     </div><div class="rd-book" id="rdBook">` + pages.map((pg, n) => `<div class="rd-page${n === cur ? " on" : ""}" data-p="${n}">
       ${N > 1 ? `<div class="rd-page-rings" aria-hidden="true"></div>` : ""}
       <div class="rd-page-head"><span>${pg.icon} ${pg.label}</span><span class="rd-ph-r">${N > 1 ? `<span class="rd-ph-n">Page ${n + 1} / ${N}</span>` : ""}<button type="button" class="rd-ph-focus" onclick="rdFocusPage(this)" aria-label="Flashcards: this page's questions one at a time">📇 Flashcards</button></span></div>
