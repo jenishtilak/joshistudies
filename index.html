@@ -10001,7 +10001,7 @@ const STUDENT_NAME   = "Joshin";
 // always possible to confirm which build is actually live, rather than
 // guessing from behavior. This exact confusion (comparing a live file
 // against what was actually just fixed) has come up multiple times.
-const APP_VERSION = "2026.11.23-2";
+const APP_VERSION = "2026.11.23-3";
 function isCombinedParagraph(q){
   return !!(q && q.answer && (q.termA || q.termB) && (q.answerA || q.answerB));
 }
@@ -10859,11 +10859,9 @@ function sbBookChrome(on, test){
   const qc = document.getElementById("qCounter"); if(qc && on) qc.textContent = ""; // Write's "1 / 9" stayed up in Read
 }
 function pbModeToggleHTML(active){
-  const L = sbTabLesson();
-  const done = !!(L && typeof _completeLessons !== "undefined" && _completeLessons[L.id]);
   return `<button class="mode-toggle-btn${active === "read" ? " active" : ""}" id="toggleRevise" onclick="sbTab('read')" title="Read the lesson and play its games">📖 Read</button>
     <button class="mode-toggle-btn${active === "write" ? " active" : ""}" id="togglePractice" onclick="sbTab('write')" title="Write your answers">✏️ Write</button>
-    <button class="mode-toggle-btn mode-test${active === "test" ? " active" : ""}" id="toggleTest" onclick="sbTab('test')" title="${done ? "Take the lesson test — earns points" : "Practice test — points start once this lesson is complete"}">🧪 Test</button>`;
+    <button class="mode-toggle-btn mode-test${active === "viva" || active === "test" ? " active" : ""}" id="toggleTest" onclick="sbTab('viva')" title="AI Teacher Oral Viva for this lesson">🎙️ Viva</button>`;
 }
 // The lesson the tabs belong to. In a Test (and on its answer sheet) "currentLesson" is the test's
 // stand-in ("__mock__"), so the tabs use the lesson being tested.
@@ -10871,6 +10869,22 @@ function sbTabLesson(){
   if(typeof currentLesson === "undefined" || !currentLesson) return null;
   if(currentLesson.id === "__mock__") return (typeof isLessonTest !== "undefined" && isLessonTest && lessonTestLesson) || null;
   return currentLesson;
+}
+function rdOpenLessonViva(lesson){
+  const L = lesson || sbTabLesson();
+  if(!L) return;
+  try{ warmUpWhisperInBackground(); }catch(e){}
+  const all = [];
+  QTYPES.forEach(qtObj => {
+    const qs = (L.questions && L.questions[qtObj.id]) || [];
+    qs.forEach((_, qi) => all.push({ qt: qtObj.id, qi }));
+  });
+  if(!all.length){
+    if(typeof showPointsToast === "function") showPointsToast(0, "No questions available for Viva in this lesson.");
+    return;
+  }
+  currentLesson = L;
+  rdStartOralViva(all, 0);
 }
 function sbTab(to){
   const lesson = sbTabLesson(); if(!lesson) return;
@@ -10881,6 +10895,7 @@ function sbTab(to){
     if(testing && to !== "test") sbLeaveTest();
     if(to === "read") openLessonReading(lesson);
     else if(to === "write") openLesson(lesson);
+    else if(to === "viva") rdOpenLessonViva(lesson);
     else startLessonTest(lesson.id); // from the answer sheet: take it again
   };
   if(running && mockExamStates.some(st => st && st.answered)) sbConfirmLeaveTest(go);
