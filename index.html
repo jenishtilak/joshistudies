@@ -3268,6 +3268,19 @@
   border: 1px solid #fb923c;
   text-decoration: line-through;
 }
+.rd-vw-marker {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 900;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 13px;
+  margin: 1px 4px 1px 0;
+  user-select: none;
+}
 </style>
 <style>
 :root {
@@ -7202,8 +7215,8 @@ button[style*="background:var(--navy)"],button[style*="background:#202a3d"],butt
 #rdWrap.theme-book .scroll-mcq-opt.correct{color:#0f172a!important;font-weight:900!important;background:linear-gradient(100deg,rgba(253,224,71,0) 0,rgba(253,224,71,.85) 4px,rgba(250,204,21,.72) calc(100% - 4px),rgba(250,204,21,0) 100%) 0 52% / 100% 64% no-repeat!important}
 #rdWrap.theme-book .rd-ans-inline{color:#dc2626!important;font-weight:900}
 #rdWrap.theme-book .rd-ans{margin:0!important;padding:0!important;background:none!important;border:none!important}
-/* answers in blue ink, with a pencil line down the side */
-#rdWrap.theme-book .scroll-answer-parchment{margin:0!important;padding:0 0 0 12px!important;background:none!important;border:none!important;border-radius:0!important;box-shadow:inset 2px 0 0 #93c5fd!important;font-size:15px!important;line-height:var(--g)!important;font-weight:600!important;color:#1e3a8a!important}
+/* answers in blue ink */
+#rdWrap.theme-book .scroll-answer-parchment{margin:0!important;padding:0!important;background:none!important;border:none!important;border-radius:0!important;box-shadow:none!important;font-size:15px!important;line-height:var(--g)!important;font-weight:600!important;color:#1e3a8a!important}
 #rdWrap.theme-book .ans-points{display:block!important;margin:0!important;padding:0!important;gap:0!important}
 #rdWrap.theme-book .ans-pt{display:flex!important;gap:6px!important;margin:0!important;padding:0!important;line-height:var(--g)!important;background:none!important;border:none!important}
 #rdWrap.theme-book .ans-pt-n{color:#b91c1c!important;font-weight:900!important;min-width:1.6em}
@@ -7270,7 +7283,7 @@ button[style*="background:var(--navy)"],button[style*="background:#202a3d"],butt
 .rd-focus-card .scroll-mcq-opt{display:block!important;width:fit-content!important;max-width:100%;margin:0!important;padding:0 4px!important;border:none!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#334155!important}
 .rd-focus-card .scroll-mcq-opt.correct{border:none!important;color:#0f172a!important;font-weight:900!important;background:linear-gradient(100deg,rgba(253,224,71,0) 0,rgba(253,224,71,.85) 4px,rgba(250,204,21,.72) calc(100% - 4px),rgba(250,204,21,0) 100%) 0 52% / 100% 64% no-repeat!important}
 .rd-focus-card .rd-ans{margin:0!important}
-.rd-focus-card .scroll-answer-parchment{margin:0!important;padding:0 0 0 12px!important;background:none!important;border:none!important;border-radius:0!important;box-shadow:inset 2px 0 0 #93c5fd!important;color:#1e3a8a!important;font-weight:600}
+.rd-focus-card .scroll-answer-parchment{margin:0!important;padding:0!important;background:none!important;border:none!important;border-radius:0!important;box-shadow:none!important;color:#1e3a8a!important;font-weight:600}
 .rd-focus-card .ans-points{gap:0!important}
 .rd-focus-card .ans-pt-n{color:#b91c1c!important}
 .rd-focus-card mark.rd-key,.rd-focus-card .scroll-blank-highlight{padding:0 2px!important;border:none!important;box-shadow:none!important;background:linear-gradient(transparent 32%,rgba(253,224,71,.8) 32%,rgba(250,204,21,.7) 90%,transparent 90%)!important;color:inherit!important}
@@ -7825,9 +7838,9 @@ html{scrollbar-color:#cfae80 transparent}
 .lx-n{flex:0 0 auto;min-width:18px;font-weight:900;color:#1d4ed8}
 .lx-t{flex:0 1 auto;min-width:0;padding:0 2px;border-radius:2px}
 .lx-line:hover .lx-t,.lx-line:focus-visible .lx-t{background:linear-gradient(transparent 54%,rgba(253,224,71,.7) 54%,rgba(253,224,71,.7) 92%,transparent 92%)}
-.lx-dots{flex:1 1 auto;min-width:18px;position:relative;align-self:flex-end;margin:0 2px 9px;border-bottom:2px dotted #c3cddb}
-.lx-dots i{position:absolute;left:0;bottom:-2px;border-bottom:2px dotted var(--green)}
-.lx-r{flex:0 0 auto;font-weight:900;color:#1d4ed8;white-space:nowrap}
+.lx-dots{display:none!important}
+.lx-dots i{display:none!important}
+.lx-r{margin-left:auto;flex:0 0 auto;font-weight:900;color:#1d4ed8;white-space:nowrap}
 .lx-r small{font-size:12px;font-weight:800;color:#64748b}
 .lx-done .lx-r{color:var(--green)}
 .lx-stick{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;width:auto;height:24px;min-height:0;margin:0;padding:0 10px 0 13px;border:none;border-radius:1px 3px 3px 1px;font:700 18px/24px 'Caveat','Comic Sans MS',cursive;letter-spacing:0;text-transform:none;white-space:nowrap;color:#422006;background-color:#fde68a;background-image:linear-gradient(90deg,rgba(0,0,0,.09) 0 5px,transparent 5px),linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 75%);box-shadow:0 1px 1px rgba(80,50,20,.2),0 3px 5px -1px rgba(80,50,20,.18);transform:rotate(-1.5deg);transition:transform .15s,box-shadow .15s;cursor:pointer;opacity:1}
@@ -9978,7 +9991,7 @@ const STUDENT_NAME   = "Joshin";
 // always possible to confirm which build is actually live, rather than
 // guessing from behavior. This exact confusion (comparing a live file
 // against what was actually just fixed) has come up multiple times.
-const APP_VERSION = "2026.11.17-2";
+const APP_VERSION = "2026.11.23-1";
 function isCombinedParagraph(q){
   return !!(q && q.answer && (q.termA || q.termB) && (q.answerA || q.answerB));
 }
@@ -10328,7 +10341,6 @@ function renderLessons(){
       <button type="button" class="lx-line" aria-label="Open ${_t} — ${allMastered ? "mastered" : Math.round(rdy.ready) + " of " + rdy.total + " ready"}${_bonus ? " — master every question in Write for 200 points" : ""}">
         <span class="lx-n">${i+1}</span>
         <span class="lx-t" title="${_t} · ${totalQ} question${totalQ!==1?"s":""}">${_bonus ? _t.replace(/(\S+)$/, '<span class="lx-tl">$1<sup class="lx-fn" aria-hidden="true">🏆</sup></span>') : _t}</span>
-        <span class="lx-dots" aria-hidden="true"><i style="width:${_pct}%"></i></span>
         <span class="lx-r" title="Ready = mastered in ✏️ Write, or locked in with a review in the games">${_rTxt}</span>
       </button>`;
     card.dataset.idx = i;
@@ -12536,6 +12548,31 @@ function rdOpenPageActionPicker(mode, btn){
 // ══════════════════════════════════════════════════════════════════
 let _rdViva = null;
 
+function isVivaListMarker(str){
+  if(!str) return false;
+  const s = String(str).trim();
+  // (a), (b), (c), (1), (2), (i), (iv), etc.
+  if(/^\([0-9]{1,2}|[a-zA-Z]|[ivxIVX]{1,4}\)[.:]?$/.test(s)) return true;
+  // a), b), c), 1), 2), i), ii), etc.
+  if(/^([0-9]{1,2}|[a-zA-Z]|[ivxIVX]{1,4}\)[.:]?$/.test(s)) return true;
+  // 1., 2., 3., 10., etc.
+  if(/^[0-9]{1,2}\.$/.test(s)) return true;
+  // a., b., c., etc.
+  if(/^[a-zA-Z]\.$/.test(s)) return true;
+  // i., ii., iii., iv., etc.
+  if(/^(i{1,3}|iv|vi{0,3}|ix|x)\.$/i.test(s)) return true;
+  // bullet symbols: •, -, *, ➢, ➤
+  if(/^[•\-*➢➤]$/.test(s)) return true;
+  return false;
+}
+
+function rdVivaNorm(w){
+  if(!w) return "";
+  let s = String(w).toLowerCase();
+  if(typeof pbNumN === "function") s = pbNumN(s);
+  return s.replace(/[^a-z0-9]/g, "");
+}
+
 function rdVivaTokeniseModel(answerText){
   const tokens = [];
   const rawParts = String(answerText || "").trim().split(/(\s+)/);
@@ -12546,13 +12583,19 @@ function rdVivaTokeniseModel(answerText){
       tokens.push({ isSpace: true, raw: part });
       return;
     }
-    const m = part.match(/^([^A-Za-z0-9]*)([A-Za-z0-9]+(?:['\u2019-][A-Za-z0-9]+)*)([^A-Za-z0-9]*)$/);
+    if(isVivaListMarker(part)){
+      tokens.push({ isMarker: true, raw: part });
+      return;
+    }
+    // Allow internal symbols like hyphen (-), slash (/), apostrophe ('), underscore (_), ampersand (&)
+    const m = part.match(/^([^A-Za-z0-9]*)([A-Za-z0-9]+(?:['\u2019\/\-_&][A-Za-z0-9]+)*)([^A-Za-z0-9]*)$/);
     if(!m){
       tokens.push({ isPunct: true, raw: part });
       return;
     }
     const pre = m[1] || "", core = m[2] || "", post = m[3] || "";
-    const norm = core.toLowerCase().replace(/['\u2019-]/g, "");
+    const norm = rdVivaNorm(core);
+    const subparts = core.toLowerCase().split(/['\u2019\/\-_&]+/).map(rdVivaNorm).filter(Boolean);
     tokens.push({
       isWord: true,
       wIdx: wordIdx++,
@@ -12560,7 +12603,8 @@ function rdVivaTokeniseModel(answerText){
       pre,
       core,
       post,
-      norm
+      norm,
+      subparts: subparts.length ? subparts : [norm]
     });
   });
   return tokens;
@@ -12568,59 +12612,86 @@ function rdVivaTokeniseModel(answerText){
 
 function rdVivaWordMatch(spokenNorm, targetNorm){
   if(!spokenNorm || !targetNorm) return false;
-  if(spokenNorm === targetNorm) return true;
-  if(typeof pbSpokenMatch === "function" && pbSpokenMatch(spokenNorm, targetNorm)) return true;
-  if(targetNorm.length >= 4 && typeof pbReadMatch === "function" && pbReadMatch(spokenNorm, targetNorm)) return true;
+  const sn = rdVivaNorm(spokenNorm);
+  const tn = rdVivaNorm(targetNorm);
+  if(!sn || !tn) return false;
+  if(sn === tn) return true;
+  if(typeof pbSpokenMatch === "function" && pbSpokenMatch(sn, tn)) return true;
+  if(tn.length >= 4 && typeof pbReadMatch === "function" && pbReadMatch(sn, tn)) return true;
   return false;
 }
 
-// Aligns spoken transcript word-by-word in order against the model answer words
+function rdVivaCheckTokenMatch(heard, hi, targetToken){
+  if(!targetToken || hi >= heard.length) return 0;
+  const tNorm = targetToken.norm || rdVivaNorm(targetToken.core);
+  const subparts = targetToken.subparts || [tNorm];
+
+  // 1. Check single heard token
+  const h1 = rdVivaNorm(heard[hi]);
+  if(h1){
+    if(rdVivaWordMatch(h1, tNorm)) return 1;
+    if(subparts.length === 1 && rdVivaWordMatch(h1, subparts[0])) return 1;
+  }
+
+  // 2. Check 2 consecutive heard tokens (e.g. "three" "tier", "3" "tier", "sc" "st")
+  if(hi + 1 < heard.length){
+    const h2 = h1 + rdVivaNorm(heard[hi + 1]);
+    if(rdVivaWordMatch(h2, tNorm) || h2 === subparts.join("")) return 2;
+  }
+
+  // 3. Check 3 consecutive heard tokens (e.g. "sc and st", "three to four")
+  if(hi + 2 < heard.length){
+    const mid = rdVivaNorm(heard[hi + 1]);
+    if(mid === "and" || mid === "or" || mid === "to"){
+      const hSkip = h1 + rdVivaNorm(heard[hi + 2]);
+      if(rdVivaWordMatch(hSkip, tNorm) || hSkip === subparts.join("")) return 3;
+    }
+    const h3 = h1 + mid + rdVivaNorm(heard[hi + 2]);
+    if(rdVivaWordMatch(h3, tNorm) || h3 === subparts.join("")) return 3;
+  }
+
+  return 0;
+}
+
+// Aligns spoken transcript word-by-word against model answer words with multi-token symbol matching and flexible point navigation
 function rdVivaAlignWords(spokenText, modelWordTokens){
   const N = modelWordTokens.length;
-  const rawHeard = (String(spokenText || "").match(/[A-Za-z0-9]+(?:['\u2019-][A-Za-z0-9]+)*/g) || []);
-  const heard = rawHeard.map(w => w.toLowerCase().replace(/['\u2019]/g, ""));
+  const rawHeard = (String(spokenText || "").match(/[A-Za-z0-9]+(?:['\u2019\/\-_&][A-Za-z0-9]+)*/g) || []);
   const lit = new Set();
   const missed = new Set();
   const matchedHeardIndices = new Set();
   let ptr = 0;
   let hi = 0;
-  while(hi < heard.length && ptr < N){
-    const h = heard[hi];
-    // Exact or phonetic match at current pointer
-    if(rdVivaWordMatch(h, modelWordTokens[ptr].norm)){
-      lit.add(ptr);
-      missed.delete(ptr);
-      matchedHeardIndices.add(hi);
-      ptr++;
-      hi++;
-      continue;
-    }
-    // Check if two consecutive heard tokens form the target word (compound word split by recognizer)
-    if(hi + 1 < heard.length && modelWordTokens[ptr].norm.length >= 5){
-      const joined = h + heard[hi + 1];
-      if(rdVivaWordMatch(joined, modelWordTokens[ptr].norm)){
+  while(hi < rawHeard.length){
+    // 1. Try match at current pointer
+    if(ptr < N){
+      const consumed = rdVivaCheckTokenMatch(rawHeard, hi, modelWordTokens[ptr]);
+      if(consumed > 0){
         lit.add(ptr);
         missed.delete(ptr);
-        matchedHeardIndices.add(hi);
-        matchedHeardIndices.add(hi + 1);
+        for(let c = 0; c < consumed; c++) matchedHeardIndices.add(hi + c);
+        hi += consumed;
         ptr++;
-        hi += 2;
         continue;
       }
     }
-    // Look ahead up to 6 words in the model answer to see if the student skipped 1 or more words
+
+    // 2. Look ahead in model answer across points
     let foundAhead = -1;
-    const maxLook = Math.min(N, ptr + 7);
-    for(let k = ptr + 1; k < maxLook; k++){
-      if(rdVivaWordMatch(h, modelWordTokens[k].norm)){
-        // If it is a short common word (<=2 chars) and more than 2 words ahead, require next word to also match so we don't jump prematurely
-        if(modelWordTokens[k].norm.length <= 2 && k - ptr > 2){
-          if(hi + 1 < heard.length && k + 1 < N && rdVivaWordMatch(heard[hi + 1], modelWordTokens[k + 1].norm)){
+    let consumedAhead = 0;
+    for(let k = ptr + 1; k < N; k++){
+      const c = rdVivaCheckTokenMatch(rawHeard, hi, modelWordTokens[k]);
+      if(c > 0){
+        const normK = modelWordTokens[k].norm || "";
+        if(normK.length <= 2 && k - ptr > 2){
+          if(hi + c < rawHeard.length && k + 1 < N && rdVivaCheckTokenMatch(rawHeard, hi + c, modelWordTokens[k + 1]) > 0){
             foundAhead = k;
+            consumedAhead = c;
             break;
           }
         } else {
           foundAhead = k;
+          consumedAhead = c;
           break;
         }
       }
@@ -12631,20 +12702,33 @@ function rdVivaAlignWords(spokenText, modelWordTokens){
       }
       lit.add(foundAhead);
       missed.delete(foundAhead);
-      matchedHeardIndices.add(hi);
+      for(let c = 0; c < consumedAhead; c++) matchedHeardIndices.add(hi + c);
+      hi += consumedAhead;
       ptr = foundAhead + 1;
-      hi++;
       continue;
     }
-    // Check if the student went back and repeated a recently missed word
-    for(let b = Math.max(0, ptr - 8); b < ptr; b++){
-      if(missed.has(b) && rdVivaWordMatch(h, modelWordTokens[b].norm)){
-        lit.add(b);
-        missed.delete(b);
-        matchedHeardIndices.add(hi);
-        break;
+
+    // 3. Flexible check backward: student recited an earlier point or repeated a missed word
+    let foundBack = -1;
+    let consumedBack = 0;
+    for(let b = 0; b < ptr; b++){
+      if(!lit.has(b)){
+        const c = rdVivaCheckTokenMatch(rawHeard, hi, modelWordTokens[b]);
+        if(c > 0){
+          foundBack = b;
+          consumedBack = c;
+          break;
+        }
       }
     }
+    if(foundBack !== -1){
+      lit.add(foundBack);
+      missed.delete(foundBack);
+      for(let c = 0; c < consumedBack; c++) matchedHeardIndices.add(hi + c);
+      hi += consumedBack;
+      continue;
+    }
+
     hi++;
   }
   const extraWords = [];
@@ -12737,6 +12821,7 @@ function rdRenderVivaBoardHTML(){
   return V.info.allTokens.map(tok => {
     if(tok.isSpace) return tok.raw.includes("\n") ? "<br>" : " ";
     if(tok.isPunct) return pbEsc(tok.raw);
+    if(tok.isMarker) return `<span class="rd-vw-marker">${pbEsc(tok.raw)}</span>`;
     const wIdx = tok.wIdx;
     const isLit = V.lit && V.lit.has(wIdx);
     const isMiss = V.missed && V.missed.has(wIdx);
@@ -12880,7 +12965,7 @@ function rdVivaToggleMic(){
 // What is not an "unnecessary word" in a Viva answer: the little joining words of speech ("the",
 // "and", "is"…), sounds like "um", words of the question (starting by saying the question back is good
 // exam practice), and words of the model answer said out of place or twice (or a near-miss of one).
-const RD_VIVA_GLUE = new Set("a an the and or but so also then is are was were be been being am of to in into on at for by with from as it its this that these those they them their there here which who whom what when where how um umm uh uhh er erm ah hmm mm okay ok".split(" "));
+const RD_VIVA_GLUE = new Set("a an the and or but so also then is are was were be been being am of to in into on at for by with from as it its this that these those they them their there here which who whom what when where how um umm uh uhh er erm ah hmm mm okay ok point points first second third fourth fifth sixth seventh eighth ninth tenth one two three four five six seven eight nine ten".split(" "));
 function rdVivaUnnecessary(words, info){
   if(!info || !Array.isArray(words) || !words.length) return words || [];
   if(!info._known){
@@ -16680,8 +16765,13 @@ function startNativeVoiceInput(targetId, btn, SR){
       setMicUI(btn, "idle");
       return;
     }
-    accumulatedText = sbMergeWords(sbWordsOf(accumulatedText), currentSessionFinal).join(" ");
-    if(accumulatedText) accumulatedText += " ";
+    if(ta && ta.value){
+      accumulatedText = ta.value.trim();
+      if(accumulatedText) accumulatedText += " ";
+    } else {
+      accumulatedText = sbMergeWords(sbWordsOf(accumulatedText), currentSessionFinal).join(" ");
+      if(accumulatedText) accumulatedText += " ";
+    }
     currentSessionFinal = "";
     if(restartCount++ < 35 && (Date.now() - lastResultTime < 30000)){
       clearTimeout(_voiceRestartTimer);
