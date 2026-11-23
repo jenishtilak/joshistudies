@@ -6466,9 +6466,19 @@ mark.rd-key{background:linear-gradient(transparent 55%,#ffe27a 55%);color:inheri
 .pb-panel{height:100%;height:100dvh}
 .pb-root{display:flex;flex-direction:column}
 .pb-root>.pb-stage{flex:1 0 auto}
-.pb-stage.pb-blitz{min-height:0}
+.pb-stage.pb-blitz{min-height:0;gap:6px}
 .pb-blitz>.pb-field{flex:1 1 0;height:auto;min-height:150px}
 .pb-blitz>.pb-board{flex:0 1 auto;max-height:36%;min-height:3.6em}
+.pb-blitz .pb-stagehead,
+.pb-blitz-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;font-size:13px!important;font-weight:800!important;color:#fff!important;line-height:1.2!important;margin:0!important;padding:2px 0!important;min-height:24px!important}
+.pb-blitz .pb-stagehead span,.pb-blitz-head span{display:inline-flex!important;align-items:center!important;gap:5px!important;margin-top:0!important}
+.pb-blitz-head-left{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;font-size:12.5px;color:#cfd6ff}
+.pb-blitz-tag{font-weight:900;font-size:13px;letter-spacing:.5px;color:#fff;white-space:nowrap}
+.pb-blitz-sep{color:#6f78a6;opacity:.7}
+.pb-blitz-head #pbBlitzCount{color:#ffd86b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pb-blitz-head #pbBlitzHearts{letter-spacing:1px;white-space:nowrap;font-size:11px}
+.pb-blitz-head #pbBlitzLevel{color:#9be7ff;white-space:nowrap;font-size:12px}
+.pb-blitz-head .pb-skip-q-btn{margin-left:auto!important;padding:4px 10px!important;font-size:11px!important;white-space:nowrap!important;flex-shrink:0!important}
 .mq-normal-stage{justify-content:flex-start}
 .mq-normal-stage>:first-child{margin-top:auto}
 .mq-normal-stage>:last-child{margin-bottom:auto}
@@ -9991,7 +10001,7 @@ const STUDENT_NAME   = "Joshin";
 // always possible to confirm which build is actually live, rather than
 // guessing from behavior. This exact confusion (comparing a live file
 // against what was actually just fixed) has come up multiple times.
-const APP_VERSION = "2026.11.23-1";
+const APP_VERSION = "2026.11.23-2";
 function isCombinedParagraph(q){
   return !!(q && q.answer && (q.termA || q.termB) && (q.answerA || q.answerB));
 }
@@ -31930,8 +31940,20 @@ function pbBlitz(s, pts){
   const unit = spelling ? "letters" : "words";
   const isExam = !!(_pb && !endless && (_pb.examShooter || (ladder && level === 2)));
   const hasLessonSkip = !!(_pb && _pb.isLessonShooter && _pb.lessonRun);
+  const tag = endless ? "🚀 Revise" : (isExam ? "🎯 Exam" : (spelling ? "🔤 Spell" : "☄️ Blitz"));
   pbRoot().innerHTML = `<div class="pb-stage pb-blitz ${isExam ? "pb-exam-blitz" : ""}">
-    <div class="pb-stagehead">☄️ BLITZ <span>${spelling ? "SPELL the blanks — shoot the letters in order" : (isExam ? "🎯 EXAM SHOOTER — answer hidden! Shoot words in order" : (endless ? "🚀 Revise — shoot every word in order (Level 1 ➔ ∞)" : "Shoot every word in the right order"))} · <b id="pbBlitzCount">0/${toks.length}</b> · <b id="pbBlitzHearts"></b> · <b id="pbBlitzLevel"></b></span>${hasLessonSkip ? `<button type="button" class="pb-skip-q-btn" onclick="pbSkipLessonRunQuestion()">⏭ Skip Question</button>` : ""}</div>
+    <div class="pb-stagehead pb-blitz-head">
+      <div class="pb-blitz-head-left">
+        <span class="pb-blitz-tag">${tag}</span>
+        <span class="pb-blitz-sep">·</span>
+        <b id="pbBlitzCount">0/${toks.length}</b>
+        <span class="pb-blitz-sep">·</span>
+        <b id="pbBlitzHearts"></b>
+        <span class="pb-blitz-sep">·</span>
+        <b id="pbBlitzLevel"></b>
+      </div>
+      ${hasLessonSkip ? `<button type="button" class="pb-skip-q-btn" onclick="pbSkipLessonRunQuestion()">⏭ Skip</button>` : ""}
+    </div>
     <div class="pb-board pb-board-sm ${isExam && !spelling ? "pb-board-exam" : ""}" id="pbBlitzBoard">${
       (isExam && !spelling)
         ? `<div class="pb-exam-shield"><div class="pb-exam-badge">🎯 EXAM SHOOTER</div><div class="pb-exam-title">Answer is hidden</div><div class="pb-exam-sub">Recall from memory and shoot the words in the right order!</div></div>`
@@ -31955,7 +31977,7 @@ function pbBlitz(s, pts){
   pbBlitzHearts();
   const ri = ladder ? PB_BOSS_ROUNDS.indexOf(level) : -1;
   const lv = document.getElementById("pbBlitzLevel");
-  if(lv) lv.textContent = endless ? `⚡ Level ${level}${endlessSpell ? " · 🔤 SPELLING" : ""} · Speed +${level - 1}` : (ri >= 0 ? `Round ${ri+1}/${PB_BOSS_ROUNDS.length} · ${PB_BOSS_ROUND_NAMES[ri]}` : `⚡ Level ${level}/${maxL}${spelling?" · 🔤 SPELLING":""}`);
+  if(lv) lv.textContent = endless ? `⚡ Level ${level}${endlessSpell ? " · 🔤" : ""}` : (ri >= 0 ? `Round ${ri+1}/${PB_BOSS_ROUNDS.length}` : `⚡ Level ${level}/${maxL}${spelling?" · 🔤":""}`);
   if(ri === 1) pbBanner("🧠 ROUND 2 · FROM MEMORY", "#FFD86B");
   else if(ri === 2) pbBanner("🔤 ROUND 3 · SPELLING", "#9BE7FF");
   else if(spelling) pbBanner(`🔤 SPELLING LEVEL ${level}`, "#9BE7FF");
