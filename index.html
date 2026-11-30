@@ -9998,7 +9998,7 @@ const STUDENT_NAME   = "Joshin";
 // always possible to confirm which build is actually live, rather than
 // guessing from behavior. This exact confusion (comparing a live file
 // against what was actually just fixed) has come up multiple times.
-const APP_VERSION = "2026.11.23-4";
+const APP_VERSION = "2026.11.30-1";
 function isCombinedParagraph(q){
   return !!(q && q.answer && (q.termA || q.termB) && (q.answerA || q.answerB));
 }
@@ -12562,9 +12562,9 @@ function isVivaListMarker(str){
   if(!str) return false;
   const s = String(str).trim();
   // (a), (b), (c), (1), (2), (i), (iv), etc.
-  if(/^\([0-9]{1,2}|[a-zA-Z]|[ivxIVX]{1,4}\)[.:]?$/.test(s)) return true;
+  if(/^\((?:[0-9]{1,2}|[a-zA-Z]|[ivxIVX]{1,4})\)[.:]?$/.test(s)) return true;
   // a), b), c), 1), 2), i), ii), etc.
-  if(/^([0-9]{1,2}|[a-zA-Z]|[ivxIVX]{1,4}\)[.:]?$/.test(s)) return true;
+  if(/^(?:[0-9]{1,2}|[a-zA-Z]|[ivxIVX]{1,4})\)[.:]?$/.test(s)) return true;
   // 1., 2., 3., 10., etc.
   if(/^[0-9]{1,2}\.$/.test(s)) return true;
   // a., b., c., etc.
