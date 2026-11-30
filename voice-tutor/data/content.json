@@ -1,0 +1,300 @@
+{
+  "classes": [
+    {"id": "c1", "level": 1, "label": {"ta": "வகுப்பு 1", "en": "Class 1"}, "subjects": []},
+    {"id": "c2", "level": 2, "label": {"ta": "வகுப்பு 2", "en": "Class 2"}, "subjects": []},
+    {
+      "id": "c3",
+      "level": 3,
+      "label": {"ta": "வகுப்பு 3", "en": "Class 3"},
+      "subjects": [
+        {
+          "id": "evs",
+          "icon": "sun",
+          "label": {"ta": "சுற்றுச்சூழல்", "en": "EVS"},
+          "lessons": [
+            {
+              "id": "c3-evs-l1",
+              "number": 1,
+              "title": {"ta": "நமது இந்தியா", "en": "Our India"},
+              "questions": [
+                {
+                  "id": "c3-evs-l1-q1",
+                  "prompt": {"ta": "இந்தியாவின் தேசியப் பறவை எது?", "en": "What is the national bird of India?"},
+                  "answer": {"ta": "மயில்", "en": "Peacock"},
+                  "hint": {"ta": "வண்ணத் தோகை விரியும் பறவை.", "en": "A bird that spreads a colourful tail."},
+                  "keyPoints": [{"id": "peacock", "label": {"ta": "மயில்", "en": "Peacock"}, "accept": ["மயில்", "peacock", "peafowl", "mayil"]}]
+                },
+                {
+                  "id": "c3-evs-l1-q2",
+                  "prompt": {"ta": "இந்தியாவின் தேசிய விலங்கு எது?", "en": "What is the national animal of India?"},
+                  "answer": {"ta": "புலி", "en": "Tiger"},
+                  "hint": {"ta": "வரிகள் உள்ள பெரிய பூனை. காட்டில் வாழும்.", "en": "A big striped cat that lives in the forest."},
+                  "keyPoints": [{"id": "tiger", "label": {"ta": "புலி", "en": "Tiger"}, "accept": ["புலி", "tiger"]}]
+                },
+                {
+                  "id": "c3-evs-l1-q3",
+                  "prompt": {"ta": "இந்தியாவின் தேசிய மலர் எது?", "en": "What is the national flower of India?"},
+                  "answer": {"ta": "தாமரை", "en": "Lotus"},
+                  "hint": {"ta": "குளத்தில் மலரும். இதழ் பல உண்டு.", "en": "It blooms in a pond and has many petals."},
+                  "keyPoints": [{"id": "lotus", "label": {"ta": "தாமரை", "en": "Lotus"}, "accept": ["தாமரை", "தாமரை பூ", "lotus", "lotus flower"]}]
+                },
+                {
+                  "id": "c3-evs-l1-q4",
+                  "prompt": {"ta": "இந்தியக் கொடியில் எத்தனை நிறங்கள் உள்ளன?", "en": "How many colours are on the Indian flag?"},
+                  "answer": {"ta": "மூன்று", "en": "Three"},
+                  "hint": {"ta": "காவி, வெள்ளை, பச்சை.", "en": "Saffron, white and green."},
+                  "keyPoints": [{"id": "three", "label": {"ta": "மூன்று", "en": "Three"}, "accept": ["3", "three", "மூன்று", "மூன்று நிறம்", "saffron white green", "காவி வெள்ளை பச்சை", "tiranga", "திரிவர்ணம்"]}]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"id": "c4", "level": 4, "label": {"ta": "வகுப்பு 4", "en": "Class 4"}, "subjects": []},
+    {"id": "c5", "level": 5, "label": {"ta": "வகுப்பு 5", "en": "Class 5"}, "subjects": []},
+    {
+      "id": "c6",
+      "level": 6,
+      "label": {"ta": "வகுப்பு 6", "en": "Class 6"},
+      "subjects": [
+        {
+          "id": "sci",
+          "icon": "beaker",
+          "label": {"ta": "அறிவியல்", "en": "Science"},
+          "lessons": [
+            {
+              "id": "c6-sci-l1",
+              "number": 1,
+              "title": {"ta": "உணவு, நீர், காற்று", "en": "Food, water and air"},
+              "questions": [
+                {
+                  "id": "c6-sci-l1-q1",
+                  "prompt": {"ta": "சூரிய ஒளியில் இருந்து நம் உடல் பெறும் வைட்டமின் எது?", "en": "Which vitamin does our body get from sunlight?"},
+                  "answer": {"ta": "வைட்டமின் டி", "en": "Vitamin D"},
+                  "hint": {"ta": "ஆங்கில எழுத்து D. தமிழில் டி.", "en": "The English letter D."},
+                  "keyPoints": [{"id": "vitamin-d", "label": {"ta": "வைட்டமின் டி", "en": "Vitamin D"}, "accept": ["வைட்டமின் டி", "vitamin d", "vitamin-d", "vit d", "d"]}]
+                },
+                {
+                  "id": "c6-sci-l1-q2",
+                  "prompt": {"ta": "தாவரங்கள் உணவு தயாரிக்கும் செயல் எப்படி அழைக்கப்படுகிறது?", "en": "What is the process by which plants make food?"},
+                  "answer": {"ta": "ஒளிச்சேர்க்கை", "en": "Photosynthesis"},
+                  "hint": {"ta": "ஒளி வேண்டும். பச்சை இலைகளில் நடக்கும்.", "en": "It needs light and happens in green leaves."},
+                  "keyPoints": [{"id": "photosynthesis", "label": {"ta": "ஒளிச்சேர்க்கை", "en": "Photosynthesis"}, "accept": ["ஒளிச்சேர்க்கை", "photosynthesis", "photo synthesis", "photosinthesis"]}]
+                },
+                {
+                  "id": "c6-sci-l1-q3",
+                  "prompt": {"ta": "நாம் சுவாசிக்கும்போது உள்ளே இழுக்கும் வாயு எது?", "en": "Which gas do we breathe in?"},
+                  "answer": {"ta": "ஆக்சிஜன்", "en": "Oxygen"},
+                  "hint": {"ta": "காற்றில் இருக்கும் வாயு. மருத்துவமனை சிலிண்டரிலும் வரும்.", "en": "A gas in the air. Hospitals keep it in cylinders."},
+                  "keyPoints": [{"id": "oxygen", "label": {"ta": "ஆக்சிஜன்", "en": "Oxygen"}, "accept": ["ஆக்சிஜன்", "ஆக்ஸிஜன்", "oxygen", "oxigen"]}]
+                },
+                {
+                  "id": "c6-sci-l1-q4",
+                  "prompt": {"ta": "அனைத்துப் பொருளையும் கரைக்கும் திரவம் என்று அழைக்கப்படுவது எது?", "en": "Which liquid is called the universal solvent?"},
+                  "answer": {"ta": "நீர்", "en": "Water"},
+                  "hint": {"ta": "குடிக்கிறோம். ஆறுகளில் ஓடுகிறது.", "en": "We drink it. It flows in rivers."},
+                  "keyPoints": [{"id": "water", "label": {"ta": "நீர்", "en": "Water"}, "accept": ["நீர்", "தண்ணீர்", "தண்ணி", "water"]}]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"id": "c7", "level": 7, "label": {"ta": "வகுப்பு 7", "en": "Class 7"}, "subjects": []},
+    {
+      "id": "c8",
+      "level": 8,
+      "label": {"ta": "வகுப்பு 8", "en": "Class 8"},
+      "subjects": [
+        {
+          "id": "ss",
+          "icon": "globe",
+          "label": {"ta": "சமூக அறிவியல்", "en": "Social Science"},
+          "lessons": [
+            {
+              "id": "c8-ss-l1",
+              "number": 1,
+              "title": {"ta": "இந்திய விடுதலைப் போராட்டம்", "en": "India's freedom struggle"},
+              "questions": [
+                {
+                  "id": "c8-ss-l1-q1",
+                  "prompt": {"ta": "இந்தியாவின் முதல் விடுதலைப் போர் எந்த ஆண்டு நடந்தது?", "en": "In which year was India's first war of independence?"},
+                  "answer": {"ta": "1857", "en": "1857"},
+                  "hint": {"ta": "பத்தொன்பதாம் நூற்றாண்டின் நடுப்பகுதி.", "en": "The middle of the nineteenth century."},
+                  "keyPoints": [{"id": "1857", "label": {"ta": "1857", "en": "1857"}, "accept": ["1857", "eighteen fifty seven", "ஆயிரத்து எண்ணூற்று ஐம்பத்தேழு"]}]
+                },
+                {
+                  "id": "c8-ss-l1-q2",
+                  "prompt": {"ta": "உப்புச் சத்தியாகிரகம் எந்த இடத்தில் தொடங்கியது?", "en": "Where did the Salt Satyagraha begin?"},
+                  "answer": {"ta": "தண்டி", "en": "Dandi"},
+                  "hint": {"ta": "குஜராத் கடற்கரையில் உள்ள ஊர். காந்தி அங்கு நடந்து சென்றார்.", "en": "A village on the Gujarat coast. Gandhi walked there."},
+                  "keyPoints": [{"id": "dandi", "label": {"ta": "தண்டி", "en": "Dandi"}, "accept": ["தண்டி", "dandi", "dandi march"]}]
+                },
+                {
+                  "id": "c8-ss-l1-q3",
+                  "prompt": {"ta": "இந்தியா எப்போது விடுதலை அடைந்தது?", "en": "When did India become independent?"},
+                  "answer": {"ta": "15 ஆகஸ்ட் 1947", "en": "15 August 1947"},
+                  "hint": {"ta": "ஆகஸ்ட் மாதம். ஆண்டு 1947.", "en": "The month is August. The year is 1947."},
+                  "keyPoints": [{"id": "independence", "label": {"ta": "15 ஆகஸ்ட் 1947", "en": "15 August 1947"}, "accept": ["15 august 1947", "august 15 1947", "15 aug 1947", "15 ஆகஸ்ட் 1947", "ஆகஸ்ட் 15 1947", "15 ஆகஸ்ட்", "august 15"]}]
+                },
+                {
+                  "id": "c8-ss-l1-q4",
+                  "prompt": {"ta": "வெள்ளையனே வெளியேறு இயக்கத்தின் முழக்கம் என்ன?", "en": "What was the slogan of the Quit India Movement?"},
+                  "answer": {"ta": "செய் அல்லது செத்து மடி", "en": "Do or die"},
+                  "hint": {"ta": "இரண்டு ஆங்கிலச் சொற்கள். ஒன்று செய்வது, இன்னொன்று துணிவு.", "en": "Two English words. One is do, the other is about courage."},
+                  "keyPoints": [{"id": "do-or-die", "label": {"ta": "செய் அல்லது செத்து மடி", "en": "Do or die"}, "accept": ["செய் அல்லது செத்து மடி", "செய் அல்லது சாவு", "do or die"]}]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c9",
+      "level": 9,
+      "label": {"ta": "வகுப்பு 9", "en": "Class 9"},
+      "subjects": [
+        {
+          "id": "ss",
+          "icon": "globe",
+          "label": {"ta": "சமூக அறிவியல்", "en": "Social Science"},
+          "lessons": [
+            {
+              "id": "c9-ss-l1",
+              "number": 1,
+              "title": {"ta": "தமிழ்நாடு - நமது மாநிலம்", "en": "Tamil Nadu - Our State"},
+              "questions": [
+                {
+                  "id": "c9-ss-l1-q1",
+                  "prompt": {"ta": "தமிழ்நாட்டின் தலைநகரம் எது?", "en": "What is the capital of Tamil Nadu?"},
+                  "answer": {"ta": "சென்னை", "en": "Chennai"},
+                  "hint": {"ta": "இது கடற்கரை நகரம். இதன் பழைய பெயர் மெட்ராஸ்.", "en": "It is a coastal city. Its old name is Madras."},
+                  "keyPoints": [{"id": "chennai", "label": {"ta": "சென்னை", "en": "Chennai"}, "accept": ["சென்னை", "chennai", "chennei", "chenai", "chenni", "madras", "மெட்ராஸ்", "chennai city"]}]
+                },
+                {
+                  "id": "c9-ss-l1-q2",
+                  "prompt": {"ta": "இந்த மாநிலத்தின் அதிகாரப்பூர்வ மொழி எது?", "en": "What is the official language of this state?"},
+                  "answer": {"ta": "தமிழ்", "en": "Tamil"},
+                  "hint": {"ta": "இந்த மொழி இந்தியாவின் தொன்மையான செம்மொழி.", "en": "This language is India's classical language."},
+                  "keyPoints": [{"id": "tamil", "label": {"ta": "தமிழ்", "en": "Tamil"}, "accept": ["தமிழ்", "tamil", "thamizh", "tamizh", "thamil"]}]
+                },
+                {
+                  "id": "c9-ss-l1-q3",
+                  "prompt": {"ta": "தமிழ்நாட்டின் மாநில விலங்கு எது?", "en": "What is the state animal of Tamil Nadu?"},
+                  "answer": {"ta": "நீலகிரி வரையாடு", "en": "Nilgiri tahr"},
+                  "hint": {"ta": "நீலகிரி மலையில் பாறைகளில் ஏறும் ஆடு. வரையாடு என்றும் சொல்வர்.", "en": "A mountain goat of the Nilgiris. It is also called varai aadu."},
+                  "keyPoints": [{"id": "tahr", "label": {"ta": "நீலகிரி வரையாடு", "en": "Nilgiri tahr"}, "accept": ["நீலகிரி வரையாடு", "வரையாடு", "nilgiri tahr", "nilgiri tahir", "nilgiri thar", "nilgiri taar", "tahr", "tahir", "thar", "varai aadu", "varai adu", "varaiaadu"]}]
+                },
+                {
+                  "id": "c9-ss-l1-q4",
+                  "prompt": {"ta": "தமிழ்நாட்டில் எத்தனை மாவட்டங்கள் உள்ளன?", "en": "How many districts are there in Tamil Nadu?"},
+                  "answer": {"ta": "முப்பத்தெட்டு", "en": "38"},
+                  "hint": {"ta": "முப்பதுக்கு மேல், நாற்பதுக்குக் கீழ்.", "en": "More than thirty and less than forty."},
+                  "keyPoints": [{"id": "districts", "label": {"ta": "38", "en": "38"}, "accept": ["38", "thirty eight", "thirtyeight", "முப்பத்தெட்டு", "38 மாவட்டங்கள்", "thirty eight districts"]}]
+                },
+                {
+                  "id": "c9-ss-l1-q5",
+                  "prompt": {"ta": "தமிழ்நாட்டின் கிழக்குக் கடற்கரை எந்தக் கடலைத் தொடுகிறது?", "en": "Which sea does the eastern coast of Tamil Nadu touch?"},
+                  "answer": {"ta": "வங்காள விரிகுடா", "en": "Bay of Bengal"},
+                  "hint": {"ta": "இந்தியாவின் கிழக்கே இருக்கும் பெரிய விரிகுடா.", "en": "The big bay on the east of India."},
+                  "keyPoints": [{"id": "bengal", "label": {"ta": "வங்காள விரிகுடா", "en": "Bay of Bengal"}, "accept": ["வங்காள விரிகுடா", "வங்காளம்", "bay of bengal", "bay of bangal", "bay bengal", "bengal", "bangal"]}]
+                }
+              ]
+            },
+            {
+              "id": "c9-ss-l2",
+              "number": 2,
+              "title": {"ta": "இந்திய அரசியலமைப்பு", "en": "The Indian Constitution"},
+              "questions": [
+                {
+                  "id": "c9-ss-l2-q1",
+                  "prompt": {"ta": "இந்திய அரசியலமைப்பு எப்போது நடைமுறைக்கு வந்தது?", "en": "When did the Indian Constitution come into force?"},
+                  "answer": {"ta": "26 ஜனவரி 1950", "en": "26 January 1950"},
+                  "hint": {"ta": "குடியரசு தினம். மாதம் ஜனவரி.", "en": "It is Republic Day, in January."},
+                  "keyPoints": [{"id": "republic", "label": {"ta": "26 ஜனவரி 1950", "en": "26 January 1950"}, "accept": ["26 january 1950", "january 26 1950", "26 jan 1950", "26 january", "january 26", "republic day", "குடியரசு தினம்", "26 ஜனவரி 1950", "ஜனவரி 26 1950", "26 ஜனவரி", "ஜனவரி 26"]}]
+                },
+                {
+                  "id": "c9-ss-l2-q2",
+                  "prompt": {"ta": "அரசியலமைப்பு வரைவுக் குழுவின் தலைவர் யார்?", "en": "Who chaired the Constitution Drafting Committee?"},
+                  "answer": {"ta": "அம்பேத்கர்", "en": "Dr. B.R. Ambedkar"},
+                  "hint": {"ta": "சமூக நீதிக்காகப் போராடியவர். பட்டப்பெயர் பாபாசாகேப்.", "en": "He fought for social justice. He is called Babasaheb."},
+                  "keyPoints": [{"id": "ambedkar", "label": {"ta": "அம்பேத்கர்", "en": "Ambedkar"}, "accept": ["அம்பேத்கர்", "அம்பேத்கார்", "அம்பேட்கர்", "ambedkar", "ambedhkar", "ambethkar", "ambedker", "b r ambedkar", "dr ambedkar", "babasaheb", "baba saheb", "பாபாசாகேப்"]}]
+                },
+                {
+                  "id": "c9-ss-l2-q3",
+                  "prompt": {"ta": "இந்திய அரசியலமைப்பில் எத்தனை அடிப்படை உரிமைகள் உள்ளன?", "en": "How many fundamental rights are in the Indian Constitution?"},
+                  "answer": {"ta": "ஆறு", "en": "Six"},
+                  "hint": {"ta": "ஐந்தை விட ஒன்று அதிகம்.", "en": "One more than five."},
+                  "keyPoints": [{"id": "rights", "label": {"ta": "ஆறு", "en": "Six"}, "accept": ["6", "six", "ஆறு", "6 உரிமைகள்", "six rights"]}]
+                },
+                {
+                  "id": "c9-ss-l2-q4",
+                  "prompt": {"ta": "கல்வி உரிமையை உறுதி செய்யும் சட்டப் பிரிவு எண் எது?", "en": "Which article guarantees the Right to Education?"},
+                  "answer": {"ta": "21ஏ", "en": "Article 21A"},
+                  "hint": {"ta": "இருபத்தி ஒன்று, அதற்கு அருகில் A என்ற எழுத்து.", "en": "Twenty-one, with the letter A beside it."},
+                  "keyPoints": [{"id": "21a", "label": {"ta": "21ஏ", "en": "Article 21A"}, "accept": ["21a", "21 a", "article 21a", "article 21 a", "21ஏ", "இருபத்தி ஒன்று ஏ", "இருபத்தொன்று ஏ"]}]
+                },
+                {
+                  "id": "c9-ss-l2-q5",
+                  "prompt": {"ta": "இந்தியாவில் வாக்களிக்கும் வயது என்ன?", "en": "What is the voting age in India?"},
+                  "answer": {"ta": "பதினெட்டு", "en": "18"},
+                  "hint": {"ta": "பதினேழு அல்ல. அதை விட ஒன்று அதிகம்.", "en": "Not seventeen. One more than that."},
+                  "keyPoints": [{"id": "age", "label": {"ta": "18", "en": "18"}, "accept": ["18", "eighteen", "பதினெட்டு", "18 வயது", "eighteen years"]}]
+                }
+              ]
+            },
+            {
+              "id": "c9-ss-l3",
+              "number": 3,
+              "title": {"ta": "தொழிற்புரட்சி", "en": "The Industrial Revolution"},
+              "questions": [
+                {
+                  "id": "c9-ss-l3-q1",
+                  "prompt": {"ta": "தொழிற்புரட்சி முதலில் எந்த நாட்டில் தொடங்கியது?", "en": "In which country did the Industrial Revolution begin?"},
+                  "answer": {"ta": "இங்கிலாந்து", "en": "Britain"},
+                  "hint": {"ta": "ஐரோப்பாவில் ஒரு தீவு நாடு. பிரிட்டன் என்றும் சொல்வர்.", "en": "An island country in Europe. People also say Britain."},
+                  "keyPoints": [{"id": "britain", "label": {"ta": "இங்கிலாந்து", "en": "Britain"}, "accept": ["இங்கிலாந்து", "பிரிட்டன்", "britain", "great britain", "england", "united kingdom", "uk"]}]
+                },
+                {
+                  "id": "c9-ss-l3-q2",
+                  "prompt": {"ta": "ஜேம்ஸ் வாட் மேம்படுத்திய எந்திரம் எது?", "en": "Which machine did James Watt improve?"},
+                  "answer": {"ta": "நீராவி எந்திரம்", "en": "Steam engine"},
+                  "hint": {"ta": "தண்ணீரைக் கொதிக்க வைத்து ஓடும் எந்திரம்.", "en": "A machine that runs by boiling water."},
+                  "keyPoints": [{"id": "steam", "label": {"ta": "நீராவி எந்திரம்", "en": "Steam engine"}, "accept": ["நீராவி எந்திரம்", "நீராவி இயந்திரம்", "steam engine", "steam engines", "steamengine", "engine"]}]
+                },
+                {
+                  "id": "c9-ss-l3-q3",
+                  "prompt": {"ta": "தொழிற்புரட்சியின் முதல் பெரிய தொழில் எது?", "en": "Which was the first big industry of the Industrial Revolution?"},
+                  "answer": {"ta": "நெசவு", "en": "Textile"},
+                  "hint": {"ta": "பருத்தி நூலும் துணியும் இதில் அடங்கும்.", "en": "Cotton thread and cloth belong to this industry."},
+                  "keyPoints": [{"id": "textile", "label": {"ta": "நெசவு", "en": "Textile"}, "accept": ["நெசவு", "பருத்தி", "textile", "textiles", "cotton", "cotton textile"]}]
+                },
+                {
+                  "id": "c9-ss-l3-q4",
+                  "prompt": {"ta": "நூற்பு ஜென்னி இயந்திரத்தைக் கண்டுபிடித்தவர் யார்?", "en": "Who invented the Spinning Jenny?"},
+                  "answer": {"ta": "ஜேம்ஸ் ஹார்கிரீவ்ஸ்", "en": "James Hargreaves"},
+                  "hint": {"ta": "பெயரின் முதல் பகுதி ஜேம்ஸ். இரண்டாம் பகுதி ஹார்கிரீவ்ஸ்.", "en": "The first name is James. The second name is Hargreaves."},
+                  "keyPoints": [{"id": "hargreaves", "label": {"ta": "ஹார்கிரீவ்ஸ்", "en": "Hargreaves"}, "accept": ["ஜேம்ஸ் ஹார்கிரீவ்ஸ்", "ஹார்கிரீவ்ஸ்", "james hargreaves", "hargreaves", "hargreavs", "hargreave"]}]
+                },
+                {
+                  "id": "c9-ss-l3-q5",
+                  "prompt": {"ta": "நீராவி எந்திரம் எதை எரிபொருளாகப் பயன்படுத்தியது, அது எதைக் கொதிக்க வைத்தது?", "en": "What fuel did the steam engine burn, and what did that fuel boil?"},
+                  "answer": {"ta": "நிலக்கரி மற்றும் தண்ணீர்", "en": "Coal and water"},
+                  "hint": {"ta": "கறுப்புக் கல் எரிகிறது. ஒரு திரவம் கொதிக்கும்.", "en": "A black rock burns. A liquid boils."},
+                  "keyPoints": [
+                    {"id": "coal", "label": {"ta": "நிலக்கரி", "en": "Coal"}, "accept": ["நிலக்கரி", "coal", "charcoal"]},
+                    {"id": "water", "label": {"ta": "தண்ணீர்", "en": "Water"}, "accept": ["தண்ணீர்", "நீர்", "water"]}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {"id": "c10", "level": 10, "label": {"ta": "வகுப்பு 10", "en": "Class 10"}, "subjects": []}
+  ]
+}

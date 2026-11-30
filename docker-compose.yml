@@ -1,0 +1,13 @@
+# Tamil Voice Tutor. From the repo root: docker compose up
+# The Study Buddy site (index.html, GitHub Pages) is not part of this service.
+services:
+  tamil-voice-tutor:
+    build: ./voice-tutor
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_BASE: ${LLM_API_BASE:-}
+      LLM_MODEL: ${LLM_MODEL:-}

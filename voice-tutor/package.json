@@ -1,0 +1,15 @@
+{
+  "name": "tamil-voice-tutor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice-first Tamil tutor for Tamil Nadu school students.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/grade.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}
